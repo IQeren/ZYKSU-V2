@@ -1,3 +1,6 @@
+# ZYKSU V2 HI2 & TELEGMAIL IG HUNTER TOOL
+# DEVELOPER @zyksu | CHANNEL - @zyksufirst | CHAT GC @zyksuchat 
+# TOOL COPY THIS TOOL 
 import requests
 from datetime import datetime
 import time
@@ -17,9 +20,6 @@ from colorama import Fore, init
 
 init(autoreset=True)
 
-# ==============================
-# CONFIG
-# ==============================
 EXPIRY_FILE = ".expiry_start"
 VALID_HOURS = 9999
 PASSWORD = "ZYKSUGOD"
@@ -27,9 +27,6 @@ PASSWORD = "ZYKSUGOD"
 LAVENDER = "\033[38;5;183m"
 RESET = "\033[0m"
 
-# ==============================
-# COLORS
-# ==============================
 red     = "\033[1m\033[31m"
 green   = "\033[1m\033[32m"
 yellow  = "\033[1m\033[33m"
@@ -39,9 +36,6 @@ cyan    = "\033[1m\033[36m"
 white   = "\033[1m\033[37m"
 reset   = "\033[0m"
 
-# ==============================
-# GLOBALS
-# ==============================
 hit = 0
 zyksu_bad = 0
 empire_checked = 0
@@ -51,9 +45,6 @@ current_email = ""
 selected_domains_list = ["@hi2.in"]
 print_lock = Lock()
 
-# ==============================
-# UTILS
-# ==============================
 def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
 
@@ -80,9 +71,6 @@ def spinner(text, duration=1.0, color=green):
 def hline(color=yellow, width=60):
     print(f"{color}{'─' * width}{reset}")
 
-# ==============================
-# HEADER
-# ==============================
 def header():
     clear()
     logo = render(' ZYKSU', font='block', colors=['cyan', 'magenta'], align='left', space=True)
@@ -94,9 +82,7 @@ def header():
     print(f" {left}  {white}|{reset}  {mid}  {white}|{reset}  {right}")
     hline(yellow)
     print()
-    # ==============================
-# FILE ACTIVE CHECK
-# ==============================
+
 def file_active_check():
     spinner("𝐂𝐇𝐄𝐂𝐊𝐈𝐍𝐆 𝐅𝐈𝐋𝐄 𝐀𝐂𝐓𝐈𝐕𝐄 𝐒𝐓𝐀𝐓𝐔𝐒", duration=3.0, color=green)
 
@@ -122,9 +108,6 @@ def file_active_check():
     print(f"  {green}✓ 𝐅𝐈𝐋𝐄 𝐀𝐂𝐓𝐈𝐕𝐄.....{reset}\n")
     return True
 
-# ==============================
-# IG CHECKER CLASS
-# ==============================
 class InstagramChecker:
     def __init__(self):
         self.session = requests.Session()
@@ -189,9 +172,9 @@ class InstagramChecker:
             return f"{email}" in resp.text
         except:
             return False
-            # ==============================
+            #zyksu
 # GET USER INFO (for TG msg)
-# ==============================
+#zyksu
 def get_ig_user_info(username):
     try:
         url = "https://i.instagram.com/api/v1/users/web_profile_info/"
@@ -217,9 +200,6 @@ def get_ig_user_info(username):
     except:
         return None
 
-# ==============================
-# SEND TG HIT (With Buttons)
-# ==============================
 def icdcm(mail, user_info=None):
     global hit
     uname = user_info['username'] if user_info else mail.split('@')[0]
@@ -258,9 +238,9 @@ def icdcm(mail, user_info=None):
     except:
         pass
 
-# ==============================
+#zyksu
 # LIVE STATUS
-# ==============================
+#zyksu
 def status():
     global hit, zyksu_bad, empire_checked
     pyanuj = f"""
@@ -283,9 +263,9 @@ def status():
 
 def genprefix():
     return ''.join(random.choices('abcdefghijklmnopqrstuvwxyz', k=random.randint(6, 7)))
-    # ==============================
+    #zyksu
 # WORKER (Speed Increased)
-# ==============================
+#zyksu
 ig = InstagramChecker()
 
 def adh():
@@ -320,9 +300,9 @@ def adh():
             status()
             with print_lock:
                 print(f'{red}BAD MAIL: {email}{reset}')
-                # ==============================
+                #zyksu
 # PAGE 1 — LOGIN & BROWSER OPEN
-# ==============================
+#zyksu
 def page_one():
     header()
 
@@ -354,9 +334,6 @@ def page_one():
         
     time.sleep(1)
 
-# ==============================
-# PAGE 2 — TOKEN + CHAT ID
-# ==============================
 def page_two():
     global token, chat_id
     header()
@@ -366,9 +343,9 @@ def page_two():
     print(f"  {cyan}▸{reset} {blue}𝐓𝐆 𝐂𝐇𝐀𝐓 𝐈𝐃{reset}")
     chat_id = input(f"  {cyan}➜ {reset}").strip()
     time.sleep(0.8)
-    # ==============================
+    #zyksu
 # PAGE 3 — DOMAIN SELECT
-# ==============================
+#zyksu
 def page_domain():
     global selected_domains_list
     header()
@@ -396,12 +373,10 @@ def page_domain():
 
     time.sleep(1.5)
 
-# ==============================
-# PAGE 4 — BOOT
-# ==============================
+
 def page_three():
-    # SPEED FIX: Threads 50 se badha kar 100 kar diye
-    for _ in range(100):
+    
+    for _ in range(80):
         Thread(target=adh, daemon=True).start()
 
     while True:
